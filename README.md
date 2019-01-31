@@ -7,12 +7,12 @@ Python >=3.6
 
 ## What this example does?
 This example opens a socket and broadcasts the telemetry packets to the simracingstudio app
-The telemetry comes from a csv file called telemetry.csv, the app keeps reloading the file in an infinity loop.
+The speed goes from 0 to 200 and from 200 to 0, the wind starts in 0 moves all the way to right, and then all the way to left.
 
 ## How to run?
 Download and install python 3
 Clone this repository
-Open the a command window and point to the repository
+Open the a command window and point to the location where the repository has been cloned
 Execute the follow command: python main.py
 
 ## API Definition
