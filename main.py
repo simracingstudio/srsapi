@@ -3,14 +3,13 @@ Sim Racing Studio API.
 """
 import socket
 from ctypes import *
-import csv
+import time
 
 # definition of the constants
 SRS_COMPUTER_IP = 'localhost'  # to broadcast to all computers in the network use ""
 SRS_COMPUTER_PORT = 33001  # this port can be changed on the config.ini of srs app
 PACKET_HEADER = str.encode('srs')  # constant to identify the package
 API_VERSION = 100  # constant of the current version of the api
-
 
 # defition of the Telemetry Class
 class TelemetryPacket(Structure):
@@ -33,30 +32,63 @@ def main():
     client_address = (SRS_COMPUTER_IP, SRS_COMPUTER_PORT)
     print('connecting to ', SRS_COMPUTER_IP, ' on port ', SRS_COMPUTER_PORT)
 
-    # It will reload the file until user kills the process
-    while True:
-        # load the telemetry.csv
-        with open('telemetry.csv') as csv_file:
-            csv_reader = csv.reader(csv_file, delimiter=',')
-            is_header = True
-            # loop in all records
-            for row in csv_reader:
-                if is_header:  # skip the header row
-                    is_header = False
-                    pass
-                else:
-                    # convert csv records to variables
-                    speed = float(row[0])
-                    wind_direction = float(row[1])
-                    rpm = float(row[2])
-                    max_rpm = float(row[3])
-                    gear = int(row[4])
+    #define variables
+    max_rpm = 8000
+    speed = 0
+    wind_direction = 0
+    rpm = 0
+    gear = 0
 
-                    # instance the packet
-                    packet = TelemetryPacket(PACKET_HEADER, API_VERSION, speed, wind_direction, rpm, max_rpm, gear)
-                    print('sending... ', packet.srs, packet.version, packet.speed, packet.wind_direction)
-                    # send data to the srs app
-                    sock.sendto(packet, client_address)
+    # define increments
+    speed_increment = 0.2
+    wind_increment = 0.01
+
+    while True:
+        # when speed hits 200 starts decreasing the speed
+        if speed > 200:
+            speed = 200
+            speed_increment = -0.2
+
+        # when speed hits 0, starts acceleration again
+        if speed < 0:
+            speed = 0
+            speed_increment = 0.2
+
+        #when direction hits max to right, move wind to left
+        if wind_direction > 1:
+            wind_direction = 1
+            wind_increment = -0.01
+
+        #when direction hits max to left, move wind to right
+        if wind_direction < -1:
+            wind_direction = -1
+            wind_increment = 0.01
+
+        # reset the rpm
+        if rpm > max_rpm:
+            rpm = 0
+
+        # reset gear to 0
+        if gear > 9:
+            gear = 0
+
+        # instance the packet
+        packet = TelemetryPacket(PACKET_HEADER, API_VERSION, speed, wind_direction, rpm, max_rpm, gear)
+
+        # print what it will be send
+        print('sending... ', packet.srs, packet.version, packet.speed, packet.wind_direction)
+
+        # send data to the srs app
+        sock.sendto(packet, client_address)
+
+        # increment variables
+        gear = gear + 1
+        rpm = rpm + 50
+        speed = speed + speed_increment
+        wind_direction = wind_direction + wind_increment
+
+        # slowdown a bit to be able to see the values that are being sent
+        time.sleep(1/30)
 
 if __name__ == '__main__':
     main()
