@@ -9,13 +9,13 @@ This example opens a socket and broadcasts the telemetry packets to the simracin
 The speed goes from 0 to 200 and from 200 to 0, the wind starts in 0 moves all the way to right, and then all the way to left.
 
 ## How to run?
-###C#:
+-C#:
 Using Visual Studio
 Create a new console application
 Replace the default Program.cs by the Program.cs from this repository
 Build and Execute
 
-###Python:
+-Python:
 Download and install python 3
 Clone this repository
 Open the a command window and point to the location where the repository has been cloned
