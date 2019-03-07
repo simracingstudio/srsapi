@@ -11,14 +11,14 @@ namespace csharp_api
     {
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 3)]
         public char[] srs;
-        public int version;
+        public uint version;
         public float speed;
         public float windDirection;
         public float rpm;
         public float maxRpm;
         public int gear;
 
-        public telemetryPacket(char[] psrs, int pversion, float pspeed, float pwindDirection, float prpm, float pmaxRpm, int pgear)
+        public telemetryPacket(char[] psrs, uint pversion, float pspeed, float pwindDirection, float prpm, float pmaxRpm, int pgear)
         {
             srs = psrs;
             version = pversion;
@@ -40,7 +40,7 @@ namespace csharp_api
             string SRS_COMPUTER_IP = "localhost";  //to broadcast to all computers in the network use ""
             int SRS_COMPUTER_PORT = 33001;  //this port can be changed on the config.ini of srs app
             char[] PACKET_HEADER = "srs".ToCharArray();  //constant to identify the package
-            int API_VERSION = 100;  //constant of the current version of the api
+            uint API_VERSION = 100;  //constant of the current version of the api
         
             UdpClient udpClient = new UdpClient();
 
@@ -101,7 +101,7 @@ namespace csharp_api
                 udpClient.Send(packet, packet.Length, SRS_COMPUTER_IP, SRS_COMPUTER_PORT);
 
 
-                System.Console.WriteLine("sending... " + string.Join("", tp.srs) + " " + tp.version + " " + tp.speed + " " + tp.windDirection);
+                System.Console.WriteLine("sending... " + string.Join("", tp.srs) + " " + tp.version + " " + tp.rpm + " " + tp.speed + " " + tp.windDirection);
 
                 // increment variables
                 gear = gear + 1;
