@@ -2,7 +2,7 @@
 This is an example how to interact with the Sim Racing Studio UDP API (http://www.simracingstudio.com) using C# or Python 3.
 
 ## What are the requirements to run the example
-Sim Racing Studio App >=32 (Download it from https://www.simracingstudio.com/download)
+Sim Racing Studio App >=34 (Download it from https://www.simracingstudio.com/download)
 
 ## What this example does?
 This example opens a socket and broadcasts the telemetry packets to the simracingstudio app
@@ -23,8 +23,8 @@ The speed goes from 0 to 200 and from 200 to 0, the wind starts in 0 moves all t
 ## API Definition
 | Field | C Type | Description | Expected Value |
 | --- | --- | --- | --- | 
-| srs | char*3 | API Header packet | srs | 
-| version | uint8 | API version packet | 100 |
+| api_mode | char*3 | API Header packet | constant: api | 
+| version | uint8 | API version packet | 101 |
 | speed | float | Wind Speed % | 0 to 100 | 
 | wind_direction | int8 | Wind Direction for curving | -1 (100% left) to 1 (100% right) |
 | rpm | c_float | Engine Current RPM | 0 to 32000 |
