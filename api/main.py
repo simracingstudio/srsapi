@@ -8,12 +8,12 @@ import time
 # definition of the constants
 SRS_COMPUTER_IP = 'localhost'  # to broadcast to all computers in the network use ""
 SRS_COMPUTER_PORT = 33001  # this port can be changed on the config.ini of srs app
-PACKET_HEADER = str.encode('srs')  # constant to identify the package
-API_VERSION = 100  # constant of the current version of the api
+PACKET_HEADER = str.encode('api')  # constant to identify the package
+API_VERSION = 101  # constant of the current version of the api
 
 # defition of the Telemetry Class
 class TelemetryPacket(Structure):
-    _fields_ = [("srs", c_char * 3),  # "srs" constant to identify packet
+    _fields_ = [("api_mode", c_char * 3),  # "srs" constant to identify packet
                 ("version", c_uint),  # version value = 100
                 ("speed", c_float),  # float
                 ("wind_direction", c_float),  # float -1 (100% left) to 1 (100% right)
