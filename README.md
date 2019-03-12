@@ -45,7 +45,7 @@ The fan power goes from 0 to 100 and from 100 to 0, and reverse in each side.
 | --- | --- | --- | --- | 
 | api_mode | char*3 | API Header packet | constant: lla | 
 | version | uint8 | API version packet | 101 |
-| left_fan_power | float | Power in % left fan % | 0 to 100 | 
+| left_fan_power | float | Power in % of left fan | 0 to 100 | 
 | right_fan_power | float | Power in % of right fan | 0 to 100 |
 | rpm | float | Engine Current RPM | 0 to 32000 |
 | max_rpm | float | Engine Max RPM for SLI | 0 to 32000 |
