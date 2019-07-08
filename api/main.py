@@ -34,20 +34,23 @@ class TelemetryPacket(Structure):
                 ('suspension_travel_front_right', c_float),  # in float values -10 to 10
                 ('suspension_travel_rear_left', c_float),  # in float values -10 to 10
                 ('suspension_travel_rear_right', c_float),  # in float values -10 to 10
-                ('wheel_terrain_front_left', c_int),  # 0=all others, 1=rumble strip, 2=asphalt
-                ('wheel_terrain_front_right', c_int),  # 0=all others, 1=rumble strip, 2=asphalt
-                ('wheel_terrain_rear_left', c_int),  # 0=all others, 1=rumble strip, 2=asphalt
-                ('wheel_terrain_rear_right', c_int),  # 0=all others, 1=rumble strip, 2=asphalt
+                ('wheel_terrain_front_left', c_float),  # 0=all others, 1=rumble strip, 2=asphalt
+                ('wheel_terrain_front_right', c_float),  # 0=all others, 1=rumble strip, 2=asphalt
+                ('wheel_terrain_rear_left', c_float),  # 0=all others, 1=rumble strip, 2=asphalt
+                ('wheel_terrain_rear_right', c_float),  # 0=all others, 1=rumble strip, 2=asphalt
                 ]
 
 
 def increment_variable(increment_type, variable, min_variable, max_variable, increment):
-    incremented_var = 0
-    var_increment = 0
+    incremented_var = variable
+    var_increment = increment
 
     if increment_type == 'B':
         # increase the var up to max
+        print('caiu')
+
         if variable > max_variable:
+            print('caiu2')
             incremented_var = max_variable
             var_increment = increment * -1
 
@@ -62,7 +65,6 @@ def increment_variable(increment_type, variable, min_variable, max_variable, inc
             var_increment = increment
 
     return incremented_var + var_increment, var_increment
-
 
 def main():
     # Instance a socket in broadcast mode
@@ -80,10 +82,10 @@ def main():
 
     rpm = 0
     rpm_increment = 50
-    max_rpm = 11000
+    max_rpm = float(11000)
 
     gear = 0
-    gear_increment = 0.5
+    gear_increment = 1
 
     pitch = 0
     pitch_increment = 0.5
@@ -112,7 +114,8 @@ def main():
     while True:
         speed, speed_increment = increment_variable('B', speed, 0, 200, speed_increment)
         rpm, rpm_increment = increment_variable('R', rpm, 0, 11000, rpm_increment)
-        gear, gear_increment = increment_variable('R', gear, 0, 9, gear_increment)
+        gear, gear_increment = increment_variable('R', gear, -1, 9, gear_increment)
+        gear = int(gear)
         pitch, pitch_increment = increment_variable('B', pitch, -15, 15, pitch_increment)
         roll, roll_increment = increment_variable('B', roll, -15, 15, roll_increment)
         yaw, yaw_increment = increment_variable('B', yaw, -90, 90, yaw_increment)
@@ -141,16 +144,17 @@ def main():
                                  , float(random.randint(-10, 10))
                                  , float(random.randint(-10, 10))
                                  , float(random.randint(-10, 10))
-                                 , random.randint(0, 1)
-                                 , random.randint(0, 1)
-                                 , random.randint(0, 1)
-                                 , random.randint(0, 1))
+                                 , random.randint(-1, 10)
+                                 , random.randint(-1, 10)
+                                 , random.randint(-1, 10)
+                                 , random.randint(-1, 10)
+                                 )
 
         # print what it will be send
         print('sending... '
               , packet.api_mode
               , packet.version
-              , packet.speed
+              , packet.gear
               )
 
         # send data to the srs app
