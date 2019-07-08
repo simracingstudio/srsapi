@@ -34,10 +34,10 @@ class TelemetryPacket(Structure):
                 ('suspension_travel_front_right', c_float),  # in float values -10 to 10
                 ('suspension_travel_rear_left', c_float),  # in float values -10 to 10
                 ('suspension_travel_rear_right', c_float),  # in float values -10 to 10
-                ('wheel_terrain_front_left', c_float),  # 0=all others, 1=rumble strip, 2=asphalt
-                ('wheel_terrain_front_right', c_float),  # 0=all others, 1=rumble strip, 2=asphalt
-                ('wheel_terrain_rear_left', c_float),  # 0=all others, 1=rumble strip, 2=asphalt
-                ('wheel_terrain_rear_right', c_float),  # 0=all others, 1=rumble strip, 2=asphalt
+                ('wheel_terrain_front_left', c_uint),  # 0=all others, 1=rumble strip, 2=asphalt
+                ('wheel_terrain_front_right', c_uint),  # 0=all others, 1=rumble strip, 2=asphalt
+                ('wheel_terrain_rear_left', c_uint),  # 0=all others, 1=rumble strip, 2=asphalt
+                ('wheel_terrain_rear_right', c_uint),  # 0=all others, 1=rumble strip, 2=asphalt
                 ]
 
 
@@ -47,10 +47,7 @@ def increment_variable(increment_type, variable, min_variable, max_variable, inc
 
     if increment_type == 'B':
         # increase the var up to max
-        print('caiu')
-
         if variable > max_variable:
-            print('caiu2')
             incremented_var = max_variable
             var_increment = increment * -1
 
