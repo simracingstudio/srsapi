@@ -15,8 +15,9 @@ API_VERSION = 102  # constant of the current version of the api
 
 # defition of the Telemetry Class
 class TelemetryPacket(Structure):
-    _fields_ = [('api_mode', c_char * 3),  # 'srs' constant to identify packet
+    _fields_ = [('api_mode', c_char * 3),  # 'api' constant to identify packet
                 ('version', c_uint),  # version value = 102
+                ('game', c_char * 50),  # Game name for example Project Cars 2
                 ('vehicle_name', c_char * 50),  # car, boar or aircraft name
                 ('location', c_char * 50),  # track name, location, airport, etc                
                 ('speed', c_float),  # float
@@ -105,6 +106,7 @@ def main():
     vert_accel = 0
     vert_accel_increment = 0.2
 
+    game_name = str.encode('Project Cars 2')
     vehicle_name = str.encode('Lamborghini Huracan')
     location = str.encode('Circuit Gilles-Villeneuve')
 
@@ -124,6 +126,7 @@ def main():
         # instance the packet
         packet = TelemetryPacket(PACKET_HEADER
                                  , API_VERSION
+                                 , game_name
                                  , vehicle_name
                                  , location
                                  , speed
