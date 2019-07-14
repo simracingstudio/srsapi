@@ -10,25 +10,63 @@ namespace csharp_api
     public struct telemetryPacket
     {
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 3)]
-        public char[] api_mode;
+        public char[] apiMode;
         public uint version;
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 50)]
+        public char[] game;
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 50)]
+        public char[] vehicleName;
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 50)]
+        public char[] location;
         public float speed;
-        public float windDirection;
         public float rpm;
         public float maxRpm;
         public int gear;
+        public float pitch;
+        public float roll;
+        public float yaw;    
+        public float lateralVelocity;    
+        public float lateralAcceleration;    
+        public float verticalAcceleration;    
+        public float longitudinalAcceleration;    
+        public float suspensionTravelFrontLeft;    
+        public float suspensionTravelFrontRight;    
+        public float suspensionTravelRearLeft;    
+        public float suspensionTravelRearRight;     
+        public uint wheelTerrainFrontLeft;
+        public uint wheelTerrainFrontRight;
+        public uint wheelTerrainRearLeft;
+        public uint wheelTerrainRearRight;
 
-        public telemetryPacket(char[] pmode, uint pversion, float pspeed, float pwindDirection, float prpm, float pmaxRpm, int pgear)
+        public telemetryPacket(char[] papiMode, uint pversion, char[] pgame, char[] pvehicleName, char[] plocation, float pspeed, float prpm, float pmaxRpm, int pgear, float ppitch, float proll, float pyaw, float plateralVelocity, float plateralAcceleration, float pverticalAcceleration, float plongitudinalAcceleration, float psuspensionTravelFrontLeft, float psuspensionTravelFrontRight, float psuspensionTravelRearLeft, float psuspensionTravelRearRight, uint pwheelTerrainFrontLeft, uint pwheelTerrainFrontRight, uint pwheelTerrainRearLeft, uint pwheelTerrainRearRight)
         {
-            mode = pmode;
+            apiMode = pmode;
             version = pversion;
+            game = pgame;
+            vehicleName = pvehicleName;
+            location = plocation;
             speed = pspeed;
-            windDirection = pwindDirection;
             rpm = prpm;
             maxRpm = pmaxRpm;
             gear = pgear;
+            pitch = ppitch;
+            roll = proll;
+            yaw = pyaw;
+            lateralVelocity = plateralVelocity;
+            lateralAcceleration = plateralAcceleration;
+            verticalAcceleration = pverticalAcceleration;
+            longitudinalAcceleration = plongitudinalAcceleration;
+            suspensionTravelFrontLeft = psuspensionTravelFrontLeft;
+            suspensionTravelFrontRight = psuspensionTravelFrontRight;
+            suspensionTravelRearLeft = psuspensionTravelRearLeft;
+            suspensionTravelRearRight = psuspensionTravelRearRight;
+            wheelTerrainFrontLeft = pwheelTerrainFrontLeft;
+            wheelTerrainFrontRight = pwheelTerrainFrontRight;
+            wheelTerrainRearLeft = pwheelTerrainRearLeft;
+            wheelTerrainRearRight = pwheelTerrainRearRight;
         }
     }
+
 
 
     class Program
@@ -40,21 +78,23 @@ namespace csharp_api
             string SRS_COMPUTER_IP = "localhost";  //to broadcast to all computers in the network use ""
             int SRS_COMPUTER_PORT = 33001;  //this port can be changed on the config.ini of srs app
             char[] PACKET_HEADER = "api".ToCharArray();  //constant to identify the package
-            uint API_VERSION = 101;  //constant of the current version of the api
+            char[] game = "Project Cars 2".ToCharArray();  //constant to identify the package
+            char[] vehicle = "Lamborghini Huracan".ToCharArray();  //constant to identify the package
+            char[] location = "Circuit Gilles-Villeneuve".ToCharArray();  //constant to identify the package
+
+            uint API_VERSION = 102;  //constant of the current version of the api
         
             UdpClient udpClient = new UdpClient();
 
             // define variables
             float maxRpm = 8000;
             double speed = 0;
-            double windDirection = 0;
             float rpm = 0;
             int gear = 0;
 
 
             // define increments
             double speedIncrement = 0.2;
-            double windIncrement = 0.01;
 
             while (true)
             {
@@ -70,26 +110,13 @@ namespace csharp_api
                     speedIncrement = 0.2;
                 }
 
-                //when direction hits max to right, move wind to left
-                if (windDirection > 1) {
-                    windDirection = 1;
-                    windIncrement = -0.01;
-                }
-
-                // when direction hits max to left, move wind to right
-                if (windDirection < -1) {
-                    windDirection = -1;
-                    windIncrement = 0.01;
-                }
-
                 // reset the rpm
                 if (rpm > maxRpm) rpm = 0;
 
                 // reset gear to 0
                 if (gear > 9) gear = 0;
                 
-                telemetryPacket tp = new telemetryPacket(PACKET_HEADER, API_VERSION, (float)speed, (float)windDirection, rpm, maxRpm, gear);
-
+                telemetryPacket tp = new telemetryPacket(PACKET_HEADER, API_VERSION, game, vehicle, location, (float)speed, rpm, maxRpm, gear, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0);
 
                 int size = Marshal.SizeOf(tp);
                 byte[] packet = new byte[size];
@@ -107,7 +134,6 @@ namespace csharp_api
                 gear = gear + 1;
                 rpm = rpm + 50;
                 speed = speed + speedIncrement;
-                windDirection = windDirection + windIncrement;
 
                 Thread.Sleep(30);
 
