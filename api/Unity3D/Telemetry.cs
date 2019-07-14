@@ -1,19 +1,46 @@
 using UnityEngine;
+using System;
 
-public class Main : MonoBehaviour
+[ExecuteInEditMode]
+public class Telemetry : MonoBehaviour
 {
 
-    char[] apiMode = "api".ToCharArray();  //constant to identify the package
-    char[] game = "Project Cars 2".ToCharArray();  //constant to identify the package
-    char[] vehicle = "Lamborghini Huracan".ToCharArray();  //constant to identify the package
-    char[] location = "Circuit Gilles-Villeneuve".ToCharArray();  //constant to identify the package
-
+    string apiMode = "api";  //constant to identify the package
+    public string game = "Project Cars 2";  //constant to identify the game
+    public string vehicle = "Lamborghini Huracan";  //constant to identify the vehicle
+    public string location = "Circuit Gilles-Villeneuve";  //constant to identify the location
     uint apiVersion = 102;  //constant of the current version of the api
 
+    //gets the vehicle body to send speed to SRS
+    public Rigidbody vehicleBody;
 
     // Update is called once per frame
     void Update()
     {
-        SimRacingStudio.SimRacingStudio_SendTelemetry(apiMode, apiVersion, game, vehicle, location, Random.RandomRange(0,100), Random.RandomRange(0, 8000), 8000, Random.RandomRange(-1, 9), Random.RandomRange(-2, 2), Random.RandomRange(0, 10), Random.RandomRange(0, 10), Random.RandomRange(0, 10), Random.RandomRange(-10, 10), Random.RandomRange(-10, 10), Random.RandomRange(-10, 10), Random.RandomRange(-10, 10), Random.RandomRange(0, 2), Random.RandomRange(0, 2), Random.RandomRange(0, 2), Random.RandomRange(0, 2));
+
+        SimRacingStudio.SimRacingStudio_SendTelemetry(apiMode.ToCharArray()
+                                                     , apiVersion
+                                                     , game.ToCharArray()
+                                                     , vehicle.ToCharArray()
+                                                     , location.ToCharArray()
+                                                     , Convert.ToSingle(vehicleBody.velocity.magnitude * 3.6)
+                                                     , 7000
+                                                     , 8000
+                                                     , -1
+                                                     , vehicleBody.rotation.eulerAngles.x
+                                                     , vehicleBody.rotation.eulerAngles.y
+                                                     , vehicleBody.rotation.eulerAngles.z
+                                                     , 0
+                                                     , 0
+                                                     , 0
+                                                     , 0
+                                                     , 0
+                                                     , 0
+                                                     , 0
+                                                     , 0
+                                                     , 0
+                                                     , 0
+                                                     , 0
+                                                     , 0);
     }
 }
