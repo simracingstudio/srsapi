@@ -2,16 +2,16 @@
 This respository contains a set of examples on how to interact with the Sim Racing Studio (http://www.simracingstudio.com) API and lowlevel API (lla) using C# or Python 3.
 
 ## What are the requirements to run the example
-Sim Racing Studio App >=34 (Download it from https://www.simracingstudio.com/download)
+Sim Racing Studio App >=1.44.0 (Download it from https://www.simracingstudio.com/download)
 
 ## What is the difference between the API and Lowlevel API?
-The API allows you to control the fans using the wind direction parameter, it's very useful for simulation of vehicles, everytime the user turn to left or right, the developer can just change the direction of the wind from -1 left or 0 center or 1 right. In this mode the app automatically learns the max speed and adjusts the power as needed.
+The API allows full control of motion, shakers, wind and tachometer, it's very useful for simulation of vehicles, .
 
-The lowlevel api allows the developer set the power of each fan individually from 0 to 100%.
+The lowlevel api allows the developer control wind sim left and right fans individually from 0 to 100%.
 
 ## What the api example does?
 It opens a socket and broadcasts the telemetry packets to the simracingstudio app
-The speed goes from 0 to 200 and from 200 to 0, the wind starts in 0 moves all the way to right, and then all the way to left.
+For example the speed goes from 0 to 200 and from 200 to 0.
 
 ## What the lowlevel api (lla) example does?
 This example opens a socket and broadcasts the telemetry packets to the simracingstudio app
@@ -32,13 +32,32 @@ The fan power goes from 0 to 100 and from 100 to 0, and reverse in each side.
 ## API Definition
 | Field | C Type | Description | Expected Value |
 | --- | --- | --- | --- | 
-| api_mode | char*3 | API Header packet | constant: api | 
-| version | uint8 | API version packet | 101 |
+| api_mode | char*3 | API Header packet | constant: api |
+| version | uint8 | API version packet | 102 |
+| game | char*50 | Game sending telemetry | Example: Project Cars 2 | 
+| vehicle_name | char*50 | Car, Boat or aircraft name | Example: Lamborghini Huracan | 
+| location | char*50 | Airport code or Track name | Circuit Gilles-Villeneuve |
 | speed | float | Wind Speed | 0 to 400 does not matter if km/h, m/s or mph, app is smart to learn automatically | 
-| wind_direction | float | Wind Direction for curving | -1 (100% left) to 1 (100% right) |
 | rpm | float | Engine Current RPM | 0 to 32000 |
 | max_rpm | float | Engine Max RPM for SLI | 0 to 32000 |
 | gear | int8 | Vehicle/Plane Gear | -1 = revere 0=Neutral 1 to 9=gears |
+| pitch | float | Pitch | in degrees -180 to +180 |
+| roll | float | Roll | in degrees -180 to +180 |
+| yaw | float | Yaw | in degrees -180 to +180 |
+| lateral_velocity | float | used for traction loss | in float between -2 to 2 |
+| lateral_acceleration | float | lateral gforce | float values beteween 0 to 10 |
+| vertical_acceleration | float | vertical gforce | float values beteween 0 to 10 |
+| longitudinal_acceleration | float | longitudinal gforce | float values beteween 0 to 10 |
+| suspension_travel_front_left | float | Suspension Travel FL | in float values -10 to 10 |
+| suspension_travel_front_right | float | Suspension Travel FR | in float values -10 to 10 |
+| suspension_travel_rear_left | float | Suspension Travel RL | in float values -10 to 10 |
+| suspension_travel_rear_right | float | Suspension Travel RR | in float values -10 to 10 |
+| wheel_terrain_front_left | uint8 | Wheel Terrain Contact Type FL |  0=all others, 1=rumble strip, 2=asphalt |
+| wheel_terrain_front_right | uint8 | Wheel Terrain Contact Type FR |  0=all others, 1=rumble strip, 2=asphalt |
+| wheel_terrain_rear_left | uint8 | Wheel Terrain Contact Type RL |  0=all others, 1=rumble strip, 2=asphalt |
+| wheel_terrain_rear_right | uint8 | Wheel Terrain Contact Type RR |  0=all others, 1=rumble strip, 2=asphalt |
+
+
 
 ## Lowlevel API Definition
 | Field | C Type | Description | Expected Value |
