@@ -2,7 +2,7 @@
 This respository contains a set of examples on how to interact with the Sim Racing Studio (http://www.simracingstudio.com) API and lowlevel API (lla) using C# or Python 3.
 
 ## What are the requirements to run the example
-Sim Racing Studio App >=1.44.0 (Download it from https://www.simracingstudio.com/download)
+Sim Racing Studio App >=1.43.2 (Download it from https://www.simracingstudio.com/download)
 
 ## What is the difference between the API and Lowlevel API?
 The API allows full control of motion, shakers, wind and tachometer, it's very useful for simulation of vehicles, .
