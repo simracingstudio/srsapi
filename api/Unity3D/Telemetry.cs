@@ -12,17 +12,22 @@ public class Telemetry : MonoBehaviour
     uint apiVersion = 102;  //constant of the current version of the api
 
     //gets the vehicle body to send speed to SRS
-    public Rigidbody vehicleBody;
+	Rigidbody vehicleBody;
+
+    void Start ()
+    {
+        vehicleBody = GetComponent<Rigidbody> ();
+    }
 
     // Update is called once per frame
     void Update()
     {
 
-        SimRacingStudio.SimRacingStudio_SendTelemetry(apiMode.ToCharArray()
+        SimRacingStudio.SimRacingStudio_SendTelemetry(apiMode.PadRight(50).ToCharArray()
                                                      , apiVersion
-                                                     , game.ToCharArray()
-                                                     , vehicle.ToCharArray()
-                                                     , location.ToCharArray()
+                                                     , game.PadRight(50).ToCharArray()
+                                                     , vehicle.PadRight(50).ToCharArray()
+                                                     , location.PadRight(50).ToCharArray()
                                                      , Convert.ToSingle(vehicleBody.velocity.magnitude * 3.6)
                                                      , 7000
                                                      , 8000
