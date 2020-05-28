@@ -1,6 +1,9 @@
 # srsapi
 This respository contains a set of examples on how to interact with the Sim Racing Studio (http://www.simracingstudio.com) API and lowlevel API (lla) using C# or Python 3.
 
+Check out this step by step tutorial to get started with Unity3D and SRS:
+https://gitlab.com/simracingstudio/srsapi/-/wikis/Getting-started-with-Unity3D-and-SRS
+
 ## What are the requirements to run the example
 Sim Racing Studio App >=1.43.2 (Download it from https://www.simracingstudio.com/download)
 
