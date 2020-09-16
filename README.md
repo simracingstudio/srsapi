@@ -48,9 +48,9 @@ The fan power goes from 0 to 100 and from 100 to 0, and reverse in each side.
 | roll | float | Roll | in degrees -180 to +180 |
 | yaw | float | Yaw | in degrees -180 to +180 |
 | lateral_velocity | float | used for traction loss | in float between -10 to 10 |
-| lateral_acceleration | float | lateral gforce | float values beteween -100 to 10 |
-| vertical_acceleration | float | vertical gforce | float values beteween -10 to 10 |
-| longitudinal_acceleration | float | longitudinal gforce | float values beteween -10 to 10 |
+| lateral_acceleration | float | lateral gforce (sway)  | float values beteween -100 to 10 |
+| vertical_acceleration | float | vertical gforce (heave) | float values beteween -10 to 10 |
+| longitudinal_acceleration | float | longitudinal gforce (surge) | float values beteween -10 to 10 |
 | suspension_travel_front_left | float | Suspension Travel FL | in float values -10 to 10 |
 | suspension_travel_front_right | float | Suspension Travel FR | in float values -10 to 10 |
 | suspension_travel_rear_left | float | Suspension Travel RL | in float values -10 to 10 |
