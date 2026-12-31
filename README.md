@@ -1,5 +1,5 @@
 # srsapi
-This respository contains a set of examples on how to interact with the Sim Racing Studio (http://www.simracingstudio.com) API and lowlevel API (lla) using C# or Python 3.
+This respository contains a set of examples on how to interact with the Sim Racing Studio (http://www.simracingstudio.com) API using C# or Python 3.
 
 Check out this step by step tutorial to get started with Unity3D and SRS:
 [Getting started with Unity3D and SRS](docs/unity3d-getting-started.md)
@@ -11,18 +11,11 @@ Check out this step by step tutorial to get started with Unity3D and SRS:
 ## What are the requirements to run the example
 Sim Racing Studio App >=1.43.2 (Download it from https://www.simracingstudio.com/download)
 
-## What is the difference between the API and Lowlevel API?
-The API allows full control of motion, shakers, wind and tachometer, it's very useful for simulation of vehicles, .
+## What the API example does?
+The API allows full control of motion, shakers, wind and tachometer, which is very useful for the simulation of vehicles.
 
-The lowlevel api allows the developer control wind sim left and right fans individually from 0 to 100%.
-
-## What the api example does?
 It opens a socket and broadcasts the telemetry packets to the simracingstudio app
 For example the speed goes from 0 to 200 and from 200 to 0.
-
-## What the lowlevel api (lla) example does?
-This example opens a socket and broadcasts the telemetry packets to the simracingstudio app
-The fan power goes from 0 to 100 and from 100 to 0, and reverse in each side.
 
 ## How to run using C#?
 * Using Visual Studio
@@ -42,9 +35,9 @@ The packet structs use each language's **default/native struct alignment** - do 
 If your toolchain forces 1-byte packing (e.g. some C/C++ ports, or C# `[StructLayout(..., Pack = 1)]`), you must add the following padding fields manually so the wire layout still matches:
 
 * 1 byte of padding immediately after `api_mode` (3 bytes), before `version` - aligns `version` to a 4-byte boundary.
-* (API packet only) 2 bytes of padding immediately after `location`, before `speed` - `game` + `vehicle_name` + `location` total 150 bytes, which isn't a multiple of 4.
+* 2 bytes of padding immediately after `location`, before `speed` - `game` + `vehicle_name` + `location` total 150 bytes, which isn't a multiple of 4.
 
-With this padding, the **API packet is 236 bytes** and the **Lowlevel API (lla) packet is 28 bytes**.
+With this padding, the **API packet is 236 bytes**.
 
 ## API Definition
 | Field | C Type | Description | Expected Value |
@@ -73,16 +66,3 @@ With this padding, the **API packet is 236 bytes** and the **Lowlevel API (lla) 
 | wheel_terrain_front_right | uint32 | Wheel Terrain Contact Type FR |  0=all others, 1=rumble strip, 2=asphalt |
 | wheel_terrain_rear_left | uint32 | Wheel Terrain Contact Type RL |  0=all others, 1=rumble strip, 2=asphalt |
 | wheel_terrain_rear_right | uint32 | Wheel Terrain Contact Type RR |  0=all others, 1=rumble strip, 2=asphalt |
-
-
-
-## Lowlevel API Definition
-| Field | C Type | Description | Expected Value |
-| --- | --- | --- | --- | 
-| api_mode | char*3 | API Header packet | constant: lla | 
-| version | uint32 | API version packet | 101 |
-| left_fan_power | float | Power in % of left fan | 0 to 100 | 
-| right_fan_power | float | Power in % of right fan | 0 to 100 |
-| rpm | float | Engine Current RPM | 0 to 32000 |
-| max_rpm | float | Engine Max RPM for SLI | 0 to 32000 |
-| gear | int32 | Vehicle/Plane Gear | -1 = revere 0=Neutral 1 to 9=gears |
