@@ -1,5 +1,5 @@
 # srsapi
-This respository contains a set of examples on how to interact with the Sim Racing Studio (http://www.simracingstudio.com) API using C# or Python 3.
+This repository contains a set of examples on how to interact with the Sim Racing Studio (http://www.simracingstudio.com) API using C# or Python 3.
 
 Check out this step by step tutorial to get started with Unity3D and SRS:
 [Getting started with Unity3D and SRS](docs/unity3d-getting-started.md)
@@ -9,12 +9,12 @@ Check out this step by step tutorial to get started with Unity3D and SRS:
 [Motion Platform Linker](https://www.fab.com/listings/325792a6-3255-4949-b840-62947d54c3aa) is a paid third-party plugin by Prismatic Studios that sends telemetry to Sim Racing Studio using Blueprint nodes, with no C++ needed. It is not developed or supported by Sim Racing Studio.
 
 ## What are the requirements to run the example
-Sim Racing Studio App >=1.43.2 (Download it from https://www.simracingstudio.com/download)
+The latest version of the Sim Racing Studio App (download it from https://www.simracingstudio.com/download)
 
-## What the API example does?
+## What does the API example do?
 The API allows full control of motion, shakers, wind and tachometer, which is very useful for the simulation of vehicles.
 
-It opens a socket and broadcasts the telemetry packets to the simracingstudio app
+It opens a socket and sends the telemetry packets over UDP to the Sim Racing Studio app, on port 33001.
 For example the speed goes from 0 to 200 and from 200 to 0.
 
 ## How to run using C#?
@@ -40,6 +40,8 @@ If your toolchain forces 1-byte packing (e.g. some C/C++ ports, or C# `[StructLa
 With this padding, the **API packet is 236 bytes**.
 
 ## API Definition
+Send each packet over UDP to port **33001** on the machine running Sim Racing Studio.
+
 | Field | C Type | Description | Expected Value |
 | --- | --- | --- | --- | 
 | api_mode | char*3 | API Header packet | constant: api |
@@ -50,14 +52,14 @@ With this padding, the **API packet is 236 bytes**.
 | speed | float | Wind Speed | 0 to 400 does not matter if km/h, m/s or mph, app is smart to learn automatically | 
 | rpm | float | Engine Current RPM | 0 to 32000 |
 | max_rpm | float | Engine Max RPM for SLI | 0 to 32000 |
-| gear | int32 | Vehicle/Plane Gear | -1 = revere 0=Neutral 1 to 9=gears |
-| pitch | float | Pitch | in degrees -180 to +180 |
-| roll | float | Roll | in degrees -180 to +180 |
-| yaw | float | Yaw | in degrees -180 to +180 |
+| gear | int32 | Vehicle/Plane Gear | -1 = reverse 0=Neutral 1 to 9=gears |
+| pitch | float | Pitch | in degrees -180 to +180, positive = nose up |
+| roll | float | Roll | in degrees -180 to +180, positive = right side down |
+| yaw | float | Yaw | in degrees -180 to +180, positive = turning right |
 | lateral_velocity | float | used for traction loss | in float between -10 to 10 |
-| lateral_acceleration | float | lateral gforce (sway)  | float values beteween -100 to 10 |
-| vertical_acceleration | float | vertical gforce (heave) | float values beteween -10 to 10 |
-| longitudinal_acceleration | float | longitudinal gforce (surge) | float values beteween -10 to 10 |
+| lateral_acceleration | float | lateral gforce (sway)  | float values between -10 to 10 |
+| vertical_acceleration | float | vertical gforce (heave) | float values between -10 to 10 |
+| longitudinal_acceleration | float | longitudinal gforce (surge) | float values between -10 to 10 |
 | suspension_travel_front_left | float | Suspension Travel FL | in float values -10 to 10 |
 | suspension_travel_front_right | float | Suspension Travel FR | in float values -10 to 10 |
 | suspension_travel_rear_left | float | Suspension Travel RL | in float values -10 to 10 |
