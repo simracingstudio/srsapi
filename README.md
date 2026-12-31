@@ -4,6 +4,10 @@ This respository contains a set of examples on how to interact with the Sim Raci
 Check out this step by step tutorial to get started with Unity3D and SRS:
 [Getting started with Unity3D and SRS](docs/unity3d-getting-started.md)
 
+## Using Unreal Engine?
+
+[Motion Platform Linker](https://www.fab.com/listings/325792a6-3255-4949-b840-62947d54c3aa) is a paid third-party plugin by Prismatic Studios that sends telemetry to Sim Racing Studio using Blueprint nodes, with no C++ needed. It is not developed or supported by Sim Racing Studio.
+
 ## What are the requirements to run the example
 Sim Racing Studio App >=1.43.2 (Download it from https://www.simracingstudio.com/download)
 
